@@ -1,0 +1,54 @@
+﻿@model List<GardenMirrorReservationSystem.Models.Reservation>
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h2>Admin Reservation Dashboard</h2>
+
+<table border="1" cellpadding="10" cellspacing="0">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Celebrant</th>
+            <th>Event Date</th>
+            <th>Time Slot</th>
+            <th>Package</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var res in Model)
+        {
+            <tr>
+                <td>@res.Id</td>
+                <td>@res.CustomerName</td>
+                <td>@res.CustomerEmail</td>
+                <td>@res.CustomerPhone</td>
+                <td>@res.CelebrantName (Age @res.CelebrantAge)</td>
+                <td>@res.Date.ToShortDateString()</td>
+                <td>@res.TimeSlot</td>
+                <td>@res.Package</td>
+                <td>@res.Status</td>
+                <td>
+                    @if (res.Status != "Approved")
+                    {
+                        <a asp-action="UpdateStatus" asp-route-id="@res.Id" asp-route-status="Approved">✅ Approve</a>
+                
+                        <br />
+                    }
+                    @if (res.Status != "Rejected")
+                    {
+                        <a asp-action="UpdateStatus" asp-route-id="@res.Id" asp-route-status="Rejected">❌ Reject</a>
+                
+                        <br />
+                    }
+                    <a asp-action="Delete" asp-route-id="@res.Id" onclick="return confirm('Delete this reservation?')">🗑️ Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

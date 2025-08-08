@@ -1,0 +1,67 @@
+﻿@model GardenMirrorReservationSystem.Models.Reservation
+@{
+    ViewData["Title"] = "Reserve an Event";
+}
+
+<h2>Reserve an Event</h2>
+
+<form asp-action="Create" method="post">
+    <div>
+        <label>Celebrant Name</label>
+        <input asp-for="CelebrantName" required />
+    </div>
+
+    <div>
+        <label>Celebrant Age</label>
+        <input asp-for="CelebrantAge" type="number" required />
+    </div>
+
+    <div>
+        <label>Hall Name</label>
+        <input asp-for="HallName" required />
+    </div>
+
+    <div>
+        <label>Event Date</label>
+        <input asp-for="Date" type="date" required />
+    </div>
+
+    <div>
+        <label>Time Slot</label>
+        <input asp-for="TimeSlot" placeholder="e.g. 10AM - 2PM" required />
+    </div>
+
+    <div>
+        <label>Package</label>
+        <input asp-for="Package" required />
+    </div>
+
+    <div>
+        <label>Add-Ons</label>
+        <input asp-for="AddOns" />
+    </div>
+
+    <div>
+        <label>Customer Name</label>
+        <input asp-for="CustomerName" required />
+    </div>
+
+    <div>
+        <label>Customer Email</label>
+        <input asp-for="CustomerEmail" type="email" required />
+    </div>
+
+    <div>
+        <label>Customer Phone</label>
+        <input asp-for="CustomerPhone" required />
+    </div>
+
+    <button type="submit">Submit Reservation</button>
+    <input type="hidden" asp-for="Status" value="Pending" />
+
+</form>
+
+@foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+{
+    <p style="color:red">@error.ErrorMessage</p>
+}
